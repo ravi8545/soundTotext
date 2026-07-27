@@ -1,0 +1,113 @@
+.mic-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.mic-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mic-ripple.active {
+  opacity: 1;
+}
+
+.mic-ripple.active::before,
+.mic-ripple.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--mic-active);
+  animation: ripple 1.5s infinite ease-out;
+}
+
+.mic-ripple.active::after {
+  animation-delay: 0.5s;
+}
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.mic-btn {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  color: white;
+  box-shadow: 0 0 40px var(--accent-glow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.mic-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px var(--accent-glow);
+}
+
+.mic-btn:active {
+  transform: scale(0.95);
+}
+
+.mic-btn.recording {
+  background: linear-gradient(135deg, var(--mic-active), #ee5a24);
+  box-shadow: 0 0 60px var(--mic-glow);
+  animation: pulse-mic 1.5s infinite;
+}
+
+@keyframes pulse-mic {
+  0%, 100% { box-shadow: 0 0 30px var(--mic-glow); }
+  50% { box-shadow: 0 0 60px var(--mic-glow), 0 0 100px rgba(255, 107, 107, 0.2); }
+}
+
+.mic-btn svg {
+  width: 32px;
+  height: 32px;
+}
+
+.mic-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.mic-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.mic-label.recording {
+  color: var(--mic-active);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .mic-btn {
+    width: 70px;
+    height: 70px;
+  }
+}
